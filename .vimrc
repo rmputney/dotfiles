@@ -1,6 +1,34 @@
-filetype plugin indent on
+" vim-plug now sets these
+" filetype plugin indent on
+" syntax on
 
-syntax on
+set laststatus=2        " Always display the status line
+set noshowmode          " Hide default -- INSERT -- text since the plugin shows it
+
+call plug#begin('~/.vim/plugged')
+
+" Choose ONE of the following status line plugins:
+Plug 'itchyny/lightline.vim'            " Lightweight, fast, customizable
+" Plug 'vim-airline/vim-airline'        " Feature-rich with automatic plugin integrations
+" Plug 'vim-airline/vim-airline-themes' " Optional themes for vim-airline
+
+" colorschemes
+Plug 'romainl/Apprentice'
+Plug 'matveyt/vim-modest'
+Plug 'semibran/vim-colors-synthetic'
+Plug 'koirand/tokyo-metro.vim'
+Plug 'sfi0zy/atlantic-dark.vim'
+Plug 'harlanw/vim-kxxe256'
+Plug 'vim-scripts/Relaxed-Green'
+" Plug 'flazz/vim-colorschemes'
+" Plug 'felixhummel/setcolors.vim'
+Plug 'drewtempelmeyer/palenight.vim'
+Plug 'dracula/vim', {'name':'dracula'}
+Plug 'ayu-theme/ayu-vim'
+Plug 'vim-scripts/summerfruit256.vim'
+
+
+call plug#end()
 
 set ruler
 set number
@@ -38,16 +66,18 @@ let &t_ZR="\e[23m"
 "let g:airline#extensions#whitespace#enabled = 0
 "let g:airline_powerline_fonts = 1
 
-set background=light
+set background=dark
+colorscheme relaxedgreen
 "colorscheme gotham256
 "colorscheme tokyo-metro
 "colorscheme pop-punk
 "colorscheme sorbet  
-colorscheme wildcharm
+"colorscheme wildcharm
 "colorscheme bluegreen
 "colorscheme thegoodluck
 "colorscheme mac_classic
 "colorscheme one
+
 if !exists('g:airline_symbols')
   let g:airline_symbols = {}
 endif
@@ -83,6 +113,135 @@ endif
 "let g:airline_symbols.linenr = ' :'
 "let g:airline_symbols.maxlinenr = '☰ '
 "let g:airline_symbols.dirty='⚡'
+
+" " ============================================================================
+" " Custom Status Line (Zero Plugins)
+" " ============================================================================
+" set laststatus=2
+" set noshowmode
+" 
+" " 1. Highlight Groups
+" highlight ModeNormal   ctermbg=33  ctermfg=255 guibg=#0087d7 guifg=#ffffff cterm=bold gui=bold
+" highlight ModeInsert   ctermbg=34  ctermfg=255 guibg=#008700 guifg=#ffffff cterm=bold gui=bold
+" highlight ModeVisual   ctermbg=166 ctermfg=255 guibg=#d75f00 guifg=#ffffff cterm=bold gui=bold
+" highlight ModeReplace  ctermbg=160 ctermfg=255 guibg=#d70000 guifg=#ffffff cterm=bold gui=bold
+" highlight ModeOther    ctermbg=240 ctermfg=255 guibg=#585858 guifg=#ffffff cterm=bold gui=bold
+" 
+" highlight GitBranch    ctermbg=238 ctermfg=114 guibg=#444444 guifg=#87d787
+" highlight StatusBody   ctermbg=236 ctermfg=250 guibg=#303030 guifg=#bcbcbc
+" highlight StatusRight  ctermbg=240 ctermfg=255 guibg=#585858 guifg=#ffffff
+" highlight StatusInact  ctermbg=234 ctermfg=244 guibg=#1c1c1c guifg=#808080
+" 
+" " 2. Mode Mapping & Dynamic Color Switcher
+" let s:mode_map = {
+"       \ 'n'       : 'NORMAL',
+"       \ 'no'      : 'OP-PENDING',
+"       \ 'nov'     : 'OP-PENDING',
+"       \ 'noV'     : 'OP-PENDING',
+"       \ "no\<C-v>": 'OP-PENDING',
+"       \ 'niI'     : 'NORMAL',
+"       \ 'niR'     : 'NORMAL',
+"       \ 'niV'     : 'NORMAL',
+"       \ 'nt'      : 'NORMAL',
+"       \ 'v'       : 'VISUAL',
+"       \ 'vs'      : 'VISUAL',
+"       \ 'V'       : 'V-LINE',
+"       \ 'Vs'      : 'V-LINE',
+"       \ "\<C-v>"  : 'V-BLOCK',
+"       \ "\<C-v>s" : 'V-BLOCK',
+"       \ 's'       : 'SELECT',
+"       \ 'S'       : 'S-LINE',
+"       \ "\<C-s>"  : 'S-BLOCK',
+"       \ 'i'       : 'INSERT',
+"       \ 'ic'      : 'INSERT',
+"       \ 'ix'      : 'INSERT',
+"       \ 'R'       : 'REPLACE',
+"       \ 'Rc'      : 'REPLACE',
+"       \ 'Rx'      : 'REPLACE',
+"       \ 'Rv'      : 'V-REPLACE',
+"       \ 'Rvc'     : 'V-REPLACE',
+"       \ 'Rvx'     : 'V-REPLACE',
+"       \ 'c'       : 'COMMAND',
+"       \ 'cv'      : 'EX',
+"       \ 'ce'      : 'EX',
+"       \ 'r'       : 'PROMPT',
+"       \ 'rm'      : 'MORE',
+"       \ 'r?'      : 'CONFIRM',
+"       \ '!'       : 'SHELL',
+"       \ 't'       : 'TERMINAL',
+"       \ }
+" 
+" function! StatuslineModeLabel()
+"   return get(s:mode_map, mode(), 'OTHER')
+" endfunction
+" 
+" function! StatuslineModeHighlight()
+"   let l:m = mode()
+"   if l:m ==# 'n' || l:m ==# 'nt'
+"     return '%#ModeNormal#'
+"   elseif l:m ==# 'i' || l:m ==# 't'
+"     return '%#ModeInsert#'
+"   elseif l:m =~# "^[vV\<C-v>sS\<C-s>]"
+"     return '%#ModeVisual#'
+"   elseif l:m ==# 'R' || l:m ==# 'Rv'
+"     return '%#ModeReplace#'
+"   else
+"     return '%#ModeOther#'
+"   endif
+" endfunction
+" 
+" " 3. Cached Live Git Branch Detection
+" function! StatuslineGitBranch()
+"   if exists('b:git_branch')
+"     return empty(b:git_branch) ? '' : ' ' . b:git_branch . ' '
+"   endif
+" 
+"   let l:dir = expand('%:p:h')
+"   if empty(l:dir) || !isdirectory(l:dir)
+"     let b:git_branch = ''
+"     return ''
+"   endif
+" 
+"   let l:cmd = 'git -C ' . shellescape(l:dir) . ' symbolic-ref --short HEAD 2>/dev/null || ' .
+"         \ 'git -C ' . shellescape(l:dir) . ' rev-parse --short HEAD 2>/dev/null'
+"   let l:branch = trim(system(l:cmd))
+" 
+"   let b:git_branch = v:shell_error == 0 ? l:branch : ''
+"   return empty(b:git_branch) ? '' : ' ' . b:git_branch . ' '
+" endfunction
+" 
+" function! s:RefreshGitBranch()
+"   if exists('b:git_branch')
+"     unlet b:git_branch
+"   endif
+"   call StatuslineGitBranch()
+"   redrawstatus
+" endfunction
+" 
+" " 4. Active vs. Inactive Window Layouts
+" function! StatuslineActive()
+"   return '%{StatuslineModeHighlight()} %{StatuslineModeLabel()} '
+"         \ . '%#GitBranch#%{StatuslineGitBranch()}'
+"         \ . '%#StatusBody# %f %m%r%h%w'
+"         \ . '%='
+"         \ . '%y [%{&fileencoding?&fileencoding:&encoding}] [%{&fileformat}] '
+"         \ . '%#StatusRight# %l:%c %p%% '
+" endfunction
+" 
+" function! StatuslineInactive()
+"   return '%#StatusInact# %f %m%r%h%w%=%y %l:%c %p%% '
+" endfunction
+" 
+" " 5. Autocommands (Preserve Colors Across Colorscheme Changes + Window Focus)
+" augroup CustomStatusline
+"   autocmd!
+"   autocmd BufEnter,BufWritePost,DirChanged * call s:RefreshGitBranch()
+"   autocmd WinEnter,BufEnter * setlocal statusline=%!StatuslineActive()
+"   autocmd WinLeave * setlocal statusline=%!StatuslineInactive()
+" augroup END
+" 
+" set statusline=%!StatuslineActive()
+
 " highlight columns > 80
 " let &colorcolumn=join(range(81,999),",")
 "
