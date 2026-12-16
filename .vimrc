@@ -30,6 +30,7 @@ set sessionoptions=blank,buffers,curdir,folds,tabpages,winsize
 
 :map Y y$
 
+" For italics
 let &t_ZH="\e[3m"
 let &t_ZR="\e[23m"
 
